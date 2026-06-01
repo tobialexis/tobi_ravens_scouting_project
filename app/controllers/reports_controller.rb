@@ -1,12 +1,5 @@
 class ReportsController < ApplicationController
-  before_action :set_report, only: %i[
-    show
-    edit
-    update
-    destroy
-    restore
-    permanent_delete
-  ]
+  before_action :set_report, only: %i[show edit update destroy restore permanent_delete]
 
   def index
     active_reports = Report.where(deleted_at: nil)
@@ -70,18 +63,11 @@ class ReportsController < ApplicationController
 
   def restore
     @report.restore
-
     redirect_to deleted_reports_path, notice: "Report was successfully restored."
-    def permanent_delete
-  @report.destroy!
-
-  redirect_to deleted_reports_path, notice: "Report was permanently deleted."
-end
   end
 
   def permanent_delete
     @report.destroy!
-
     redirect_to deleted_reports_path, notice: "Report was permanently deleted."
   end
 
