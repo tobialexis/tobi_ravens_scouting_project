@@ -15,9 +15,9 @@ Current features include:
 
 - Creating scouting reports
 - Viewing player reports
-- Viewing Player photo
 - Editing existing reports
 - Deleting reports
+- Recovering accidentally deleted reports
 - Filtering reports by player position
 - Adding player strengths and weaknesses
 - Assigning grades and prospect labels
@@ -30,12 +30,7 @@ Current features include:
 
 Each report contains:
 
-- Player name
-- Player Photo
-- Position
-- College
-- Height
-- Weight
+- Player name, Photo, position, college, height, weight
 - 40 yard time
 - Player comparison
 - Draft projection
