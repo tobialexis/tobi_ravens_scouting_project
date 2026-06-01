@@ -1,13 +1,26 @@
 class ReportsController < ApplicationController
-  before_action :set_report, only: %i[show edit update destroy]
+  before_action :set_report, only: %i[
+    show
+    edit
+    update
+    destroy
+    restore
+    permanent_delete
+  ]
 
   def index
+    active_reports = Report.where(deleted_at: nil)
+
     @reports =
       if params[:position].present?
-        Report.where(position: params[:position])
+        active_reports.where(position: params[:position])
       else
-        Report.order(created_at: :desc)
+        active_reports.order(created_at: :desc)
       end
+  end
+
+  def deleted
+    @reports = Report.where.not(deleted_at: nil).order(deleted_at: :desc)
   end
 
   def show
@@ -47,12 +60,29 @@ class ReportsController < ApplicationController
   end
 
   def destroy
-    @report.destroy!
+    @report.soft_delete
 
     respond_to do |format|
-      format.html { redirect_to reports_path, notice: "Report was successfully deleted.", status: :see_other }
+      format.html { redirect_to reports_path, notice: "Report was moved to deleted reports.", status: :see_other }
       format.json { head :no_content }
     end
+  end
+
+  def restore
+    @report.restore
+
+    redirect_to deleted_reports_path, notice: "Report was successfully restored."
+    def permanent_delete
+  @report.destroy!
+
+  redirect_to deleted_reports_path, notice: "Report was permanently deleted."
+end
+  end
+
+  def permanent_delete
+    @report.destroy!
+
+    redirect_to deleted_reports_path, notice: "Report was permanently deleted."
   end
 
   private

@@ -1,0 +1,65 @@
+<div class="reports-container">
+
+  <h1>Deleted Reports</h1>
+
+  <%= link_to "⬅ Back to Reports",
+              reports_path,
+              class: "btn" %>
+
+  <br><br>
+
+  <% if @reports.empty? %>
+
+    <div class="card empty-state">
+
+      <h2>No deleted reports</h2>
+
+      <p>
+        Deleted scouting reports will appear here.
+      </p>
+
+    </div>
+
+  <% end %>
+
+  <% @reports.each do |report| %>
+
+    <div class="card">
+
+      <h2><%= report.player_name %></h2>
+
+      <p>
+        <strong>Position:</strong>
+        <%= report.position %>
+      </p>
+
+      <p>
+        <strong>College:</strong>
+        <%= report.college %>
+      </p>
+
+      <p>
+        <strong>Deleted At:</strong>
+        <%= report.deleted_at.strftime("%B %d, %Y at %I:%M %p") %>
+      </p>
+
+      <%= button_to "Restore Report",
+                    restore_report_path(report),
+                    method: :patch,
+                    class: "btn" %>
+
+      <br><br>
+
+      <%= button_to "Permanently Delete",
+                    permanent_delete_report_path(report),
+                    method: :delete,
+                    data: {
+                      turbo_confirm: "This cannot be undone. Permanently delete this report?"
+                    },
+                    class: "btn" %>
+
+    </div>
+
+  <% end %>
+
+</div>
